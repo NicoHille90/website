@@ -1,0 +1,17 @@
+[Unit]
+Description=NH Consult Website (Next.js standalone)
+After=network.target
+
+[Service]
+Type=simple
+User=pi
+WorkingDirectory=/home/pi/web/.next/standalone
+Environment=NODE_ENV=production
+# Optional: PORT und HOSTNAME (z. B. freier Port). Ohne Datei: Next.js nutzt PORT=3000, HOSTNAME=0.0.0.0
+EnvironmentFile=-/etc/nh-consult-web.env
+ExecStart=/usr/bin/node server.js
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
